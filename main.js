@@ -93,6 +93,9 @@ let burst = 0;
 $("#yes").onclick = () => { burst = 1; $("#result").textContent = "Done. That’s the whole idea: Sanadi prepares, you decide."; };
 $("#no").onclick = () => { $("#result").textContent = "No problem. Nothing was booked and nothing was sent."; };
 
+// The app's free server sleeps when idle. Wake it now, so it is ready by the time someone opens Sanadi.
+if (location.hostname !== "localhost") fetch("https://sanadi-ai-three.vercel.app/api/health", { mode: "no-cors", credentials: "omit" }).catch(() => {});
+
 /* ---------- 3D ---------- */
 try { start3d(); } catch (e) { console.warn("3D is not available:", e.message); document.body.classList.add("no3d"); }
 

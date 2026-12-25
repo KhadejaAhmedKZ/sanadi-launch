@@ -49,8 +49,8 @@ function readScroll() {
   const mid = y + vh / 2;
   at.team = clamp((mid - team.offsetTop) / (cards[0].offsetHeight * N));
   const into = (el, from) => smooth((y - (el.offsetTop - vh * from)) / (vh * from));
-  // 0 hero, 1 agent, 2 specialists, 3 results, 4 goodbye
-  at.stage = into(agent, 0.9) + into(team, 0.7) + into(proof, 0.8) + into(final, 1);
+  // 0 hero, 1 specialists, 2 agent, 3 results, 4 goodbye
+  at.stage = into(team, 0.9) + into(agent, 0.7) + into(proof, 0.8) + into(final, 1);
   at.step = Math.max(0, steps.findLastIndex((s) => agent.offsetTop + s.offsetTop <= mid));
   steps.forEach((s, i) => { s.classList.toggle("on", i <= at.step); });
   // on phones the 3D sits above the words, so words fade out before they reach it
@@ -60,7 +60,7 @@ function readScroll() {
     if (top < vh && top > -vh) p.style.opacity = phone ? 1 - smooth((-top / vh - 0.04) / 0.18) : 1;
     if (top < vh * 0.7) p.classList.add("seen");
   });
-  picker.classList.toggle("in", y > team.offsetTop - vh * 0.35);
+  picker.classList.toggle("in", y > team.offsetTop - vh * 0.35 && y < agent.offsetTop - vh * 0.8);
   showSpecialist(Math.min(N - 1, Math.floor(at.team * N)));
   $("#nav").classList.toggle("solid", y > 40);
   const img = $(".people img");
@@ -289,19 +289,19 @@ function start3d() {
 
     const st = s.stage, seg = Math.min(3, Math.floor(st)), m = st - seg;
     const b = (T * 1.1) % 1, beat = calm ? 0 : Math.exp(-((b - 0.12) ** 2) * 160) + 0.55 * Math.exp(-((b - 0.36) ** 2) * 160);
-    const step = at.stage > 0.6 && at.stage < 1.5 ? at.step : 0;
+    const step = at.stage > 1.6 && at.stage < 2.5 ? at.step : 0;
     const fly = Math.sin(clamp(st) * Math.PI); // the zoom through the heart
 
     // the whole scene sits right of the words on a computer, above them on a phone
     const side = wide ? viewW * 0.235 : 0, lift = wide ? 0 : 1.55;
-    const spots = [[side, lift], [side * 1.02, lift + 0.1], [side * 0.96, lift + (wide ? 0.15 : -0.05)], [wide ? viewW * 0.345 : 0, 0], [side, lift]];
+    const spots = [[side, lift], [side * 0.96, lift + (wide ? 0.15 : -0.05)], [side * 1.02, lift + 0.1], [wide ? viewW * 0.345 : 0, 0], [side, lift]];
     world.position.set(lerp(spots[seg][0], spots[seg + 1][0], m), lerp(spots[seg][1], spots[seg + 1][1], m), 0);
 
     world.scale.setScalar(wide ? clamp(viewW / 14.4, 0.6, 1) : 1);
     const R0 = wide ? 2.85 : 1.7, S0 = wide ? 0.36 : 0.21;
     if (front !== current) {
       front = current;
-      if (!calm && st > 1.6 && st < 2.4) { spin[front] = 0; popT = 0; popU.uC.value.set(SPECIALISTS[front].color); }
+      if (!calm && st > 0.6 && st < 1.4) { spin[front] = 0; popT = 0; popU.uC.value.set(SPECIALISTS[front].color); }
     }
     popU.uP.value = popT;
     pop.visible = popT < 1;
@@ -314,7 +314,7 @@ function start3d() {
     });
     crew.forEach((c, i) => {
       active[i] = lerp(active[i], busy[step].includes(i) ? 1 : 0, k * 0.6);
-      const L = [() => orbit(i, T, R0, S0), () => circle(i, T), () => carousel(i, s.idx), () => drift(i, T), () => orbit(i, T, R0, S0)];
+      const L = [() => orbit(i, T, R0, S0), () => carousel(i, s.idx), () => circle(i, T), () => drift(i, T), () => orbit(i, T, R0, S0)];
       const p = m < 0.001 ? L[seg]() : mix(L[seg](), L[seg + 1](), m);
       c.root.position.set(p[0], p[1], p[2]);
       if (seg === 0) { const q = c.root.position; q.multiplyScalar(1 + fly * 0.9); if (wide && q.x < 0) q.x *= 1 - fly * 0.62; }
@@ -329,7 +329,7 @@ function start3d() {
       c.root.rotation.set(-look.y * 0.16, p[4] - (1 - turn) * Math.PI * 2 + look.x * 0.28 + Math.sin(T * 0.8 + i) * 0.16, Math.sin(T * 1.3 + i * 2) * 0.05 + jump * 0.12);
       c.update(T + i * 1.7, look);
 
-      const th = threads[i], on = active[i] * (st > 0.7 && st < 1.4 ? 1 : 0);
+      const th = threads[i], on = active[i] * (st > 1.7 && st < 2.4 ? 1 : 0);
       th.visible = on > 0.02;
       if (th.visible) {
         to.copy(c.root.position); from.set(0, 0, 0);
@@ -339,13 +339,13 @@ function start3d() {
       }
     });
 
-    const hs = [wide ? 1.12 : 0.72, wide ? 0.85 : 0.46, 0, 0, wide ? 1.12 : 0.72];
+    const hs = [wide ? 1.12 : 0.72, 0, wide ? 0.85 : 0.46, 0, wide ? 1.12 : 0.72];
     heart.scale.setScalar(Math.max(0.0001, lerp(hs[seg], hs[seg + 1], m) * (1 + beat * 0.07) * spring((intro - 0.1) / 1.4)));
     heart.visible = heart.scale.x > 0.01;
     heart.rotation.set(-look.y * 0.18, look.x * 0.35 + Math.sin(T * 0.6) * 0.14, 0);
     heartFace(T, look);
 
-    const wideMix = [0, 1, 1, 0, 0], starMix = [0, 0, 0, 1, 0], al = [1, 0.75, 0.6, wide ? 0.8 : 0.28, 1];
+    const wideMix = [0, 1, 1, 0, 0], starMix = [0, 0, 0, 1, 0], al = [1, 0.6, 0.75, wide ? 0.8 : 0.28, 1];
     U.uT.value = T + 10;
     U.uWide.value = lerp(wideMix[seg], wideMix[seg + 1], m);
     U.uStar.value = lerp(starMix[seg], starMix[seg + 1], m);

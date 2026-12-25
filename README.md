@@ -10,6 +10,7 @@ Nine specialists, one caring heart. Sanadi is an AI care agent for older adults,
 - `index.html`, `style.css`: the page
 - `main.js`: the scroll-driven 3D scene
 - `specialists.js`: the nine specialists, their words and their 3D characters
+- `report/Sanadi-Report.pdf`: the full project report
 - `vendor/`: [three.js](https://threejs.org) (MIT licence)
 
 Static site, no build step. Published with GitHub Pages from the `main` branch. To run it locally: `python3 -m http.server`.

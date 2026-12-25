@@ -51,22 +51,20 @@
   </section>
 
   <section class="agent" id="agent">
-    <div class="stage">
-      <div class="copy steps" id="steps">
-        <article class="step on">
+        <article class="step copy on">
           <h2>A chatbot answers. An agent looks into it.</h2>
           <p>Picture Sara, recovering from knee surgery. She types one message:</p>
           <blockquote>My knee hurts more, and I keep missing my evening pills.</blockquote>
         </article>
-        <article class="step">
+        <article class="step copy">
           <h2>Safety listens first.</h2>
           <p>Every message is checked for signs of an emergency. If there are any, Sanadi says to call 998 and alerts her carers in the app.</p>
         </article>
-        <article class="step">
+        <article class="step copy">
           <h2>Then the right specialists step in.</h2>
           <p>Medicines checks her doses. Symptoms looks at her pain. Recovery reviews her exercises. You can watch each step happen.</p>
         </article>
-        <article class="step">
+        <article class="step copy">
           <h2>Nothing happens until she says yes.</h2>
           <p>Sanadi prepares a next step. Sara reads it, changes it or turns it down.</p>
           <div class="approve" id="approve">
@@ -75,21 +73,12 @@
             <p class="result" id="result" role="status">Try it. This is only an example.</p>
           </div>
         </article>
-      </div>
-    </div>
   </section>
 
   <section class="team" id="specialists">
-    <div class="stage">
-      <div class="team-head"><h2>Meet the specialists</h2></div>
-      <div class="copy card" id="card" aria-live="polite">
-        <h3 id="s-name">Safety</h3>
-        <p class="job" id="s-job">Always reads first</p>
-        <p id="s-text">Checks every message for danger signs before anyone else answers.</p>
-        <p class="ask" id="s-ask">“I have pain in my chest.”</p>
-      </div>
-      <div class="picker" id="picker" role="group" aria-label="Choose a specialist"></div>
-    </div>
+    <div class="team-head"><h2>Meet the specialists</h2></div>
+    <div id="team-pages"></div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a specialist"></div>
   </section>
 
   <section class="proof" id="proof">
@@ -103,6 +92,7 @@
       </dl>
       <p class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="#ffb877"/><path d="m8.500 14-1.500 8 5-3 5 3-1.500-8" fill="#e0894a"/></svg>Bronze award, AiMed AI Builders Summit 2026</p>
       <p class="fine">Anonymous online survey of volunteers, so not a representative sample. Agent test run 12 December 2026. These are software tests, not a clinical review. <a href="https://github.com/KhadejaAhmedKZ/shifa/blob/main/docs/HACKATHON.md">See what was tested</a></p>
+      <div class="actions"><a class="btn" href="report/Sanadi-Report.pdf">Read the report (PDF, 18 MB)</a></div>
     </div>
   </section>
 
@@ -136,7 +126,7 @@
   <div class="foot">
     <div class="foot-about"><p>Healthy ageing, together.</p><p>Made by Khadeja Alkhazraji in Abu Dhabi, for the HealthX Hackathon.</p></div>
     <nav aria-label="Explore"><h3>Explore</h3><a href="#agent">How it works</a><a href="#specialists">Specialists</a><a href="#proof">Results</a><a href="#people">Who it’s for</a></nav>
-    <nav aria-label="Project"><h3>Project</h3><a href="https://sanadi-ai-three.vercel.app">Open Sanadi</a><a href="https://github.com/KhadejaAhmedKZ/shifa">App code</a><a href="https://github.com/KhadejaAhmedKZ/shifa/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/KhadejaAhmedKZ/sanadi-launch">This page’s code</a></nav>
+    <nav aria-label="Project"><h3>Project</h3><a href="https://sanadi-ai-three.vercel.app">Open Sanadi</a><a href="https://github.com/KhadejaAhmedKZ/shifa">App code</a><a href="report/Sanadi-Report.pdf">Report (PDF)</a><a href="https://github.com/KhadejaAhmedKZ/shifa/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/KhadejaAhmedKZ/sanadi-launch">This page’s code</a></nav>
     <div class="foot-note"><h3>Good to know</h3><p>Sanadi is a prototype with made-up patient records. It is not a medical device and does not replace a doctor. In an emergency in the UAE, call 998.</p></div>
   </div>
   <div class="word" aria-hidden="true"><span>Sanadi</span><span lang="ar" dir="rtl">سندي</span></div>

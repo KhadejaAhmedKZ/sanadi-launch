@@ -11,56 +11,56 @@ const N = SPECIALISTS.length;
 
 /* ---------- page: works even without 3D ---------- */
 const steps = [...document.querySelectorAll(".step")];
-const picker = $("#picker"), card = $("#card"), team = $("#specialists"), agent = $("#agent");
-let current = -1, swapTimer;
+const picker = $("#picker"), team = $("#specialists"), agent = $("#agent"), pages = $("#team-pages");
+let current = -1;
 
-SPECIALISTS.forEach((s, i) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.textContent = s.name;
+const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+SPECIALISTS.forEach((s) => {
+  // one full page each
+  const page = el("article", "card copy", ""), name = el("h3", "", "");
+  page.style.setProperty("--c", s.color);
+  name.setAttribute("aria-label", s.name);
+  [...s.name].forEach((c, i) => { const ch = el("span", "ch", c); ch.ariaHidden = "true"; ch.style.setProperty("--i", i); name.append(ch); });
+  page.append(name, el("p", "job", s.job), el("p", "", s.text), el("p", "ask", `“${s.ask}”`));
+  pages.append(page);
+
+  const b = el("button", "", s.name);
+  b.type = "button";
   b.style.setProperty("--c", s.color);
-  b.addEventListener("click", () => {
-    const span = team.offsetHeight - innerHeight;
-    scrollTo({ top: team.offsetTop + span * ((i + 0.5) / N), behavior: calm ? "auto" : "smooth" });
-  });
+  b.addEventListener("click", () => page.scrollIntoView({ behavior: calm ? "auto" : "smooth" }));
   picker.append(b);
 });
+const cards = [...pages.children];
+const fades = [...steps, ...cards];
 
-function fill(s) {
-  const name = $("#s-name");
-  name.setAttribute("aria-label", s.name);
-  name.replaceChildren(...[...s.name].map((c, i) => { const e = document.createElement("span"); e.className = "ch"; e.ariaHidden = "true"; e.style.setProperty("--i", i); e.textContent = c; return e; }));
-  $("#s-job").textContent = s.job;
-  $("#s-text").textContent = s.text;
-  $("#s-ask").textContent = `“${s.ask}”`;
-}
 function showSpecialist(i) {
   if (i === current) return;
-  const first = current < 0;
   current = i;
-  const s = SPECIALISTS[i];
-  team.style.setProperty("--c", s.color);
   [...picker.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
   const b = picker.children[i];
   if (picker.scrollWidth > picker.clientWidth) picker.scrollTo({ left: b.offsetLeft - picker.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
-  if (first) return fill(s);
-  card.classList.add("swap");
-  clearTimeout(swapTimer);
-  swapTimer = setTimeout(() => { fill(SPECIALISTS[current]); card.classList.remove("swap"); }, 200);
 }
 
-const at = { y: 0, hero: 0, agent: 0, team: 0, stage: 0, step: 0 };
-const progress = (el) => clamp((scrollY - el.offsetTop) / Math.max(1, el.offsetHeight - innerHeight));
+const at = { y: 0, hero: 0, team: 0, stage: 0, step: 0 };
 function readScroll() {
   const vh = innerHeight, y = scrollY, proof = $("#proof"), final = $("#final");
   at.y = y;
   at.hero = clamp(y / vh);
-  at.agent = progress(agent);
-  at.team = progress(team);
+  const mid = y + vh / 2;
+  at.team = clamp((mid - team.offsetTop) / (cards[0].offsetHeight * N));
   const into = (el, from) => smooth((y - (el.offsetTop - vh * from)) / (vh * from));
   // 0 hero, 1 agent, 2 specialists, 3 results, 4 goodbye
   at.stage = into(agent, 0.9) + into(team, 0.7) + into(proof, 0.8) + into(final, 1);
-  at.step = Math.min(3, Math.floor(at.agent * 4));
-  steps.forEach((s, i) => { s.classList.toggle("on", i === at.step); s.classList.toggle("past", i < at.step); });
+  at.step = Math.max(0, steps.findLastIndex((s) => agent.offsetTop + s.offsetTop <= mid));
+  steps.forEach((s, i) => { s.classList.toggle("on", i <= at.step); });
+  // on phones the 3D sits above the words, so words fade out before they reach it
+  const phone = innerWidth <= 860;
+  fades.forEach((p) => {
+    const top = p.getBoundingClientRect().top;
+    if (top < vh && top > -vh) p.style.opacity = phone ? 1 - smooth((-top / vh - 0.04) / 0.18) : 1;
+    if (top < vh * 0.7) p.classList.add("seen");
+  });
+  picker.classList.toggle("in", y > team.offsetTop - vh * 0.35);
   showSpecialist(Math.min(N - 1, Math.floor(at.team * N)));
   $("#nav").classList.toggle("solid", y > 40);
   const img = $(".people img");

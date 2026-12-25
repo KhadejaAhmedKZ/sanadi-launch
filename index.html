@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9fcf6">
+<title>Sanadi AI · Nine specialists, one caring agent</title>
+<meta name="description" content="Sanadi is an AI care agent for older adults, their family and their doctor. Nine specialists check the record, spot trouble early and ask before they act.">
+<meta property="og:title" content="Sanadi AI · Nine specialists, one caring agent">
+<meta property="og:description" content="An AI care agent for older adults, their family and their doctor. It asks before it acts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khadejaahmedkz.github.io/sanadi-launch/">
+<meta property="og:image" content="https://khadejaahmedkz.github.io/sanadi-launch/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#main" aria-label="Sanadi, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C6 20 3 15.500 3 11a7 7 0 0 1 13-3.600A7 7 0 0 1 29 11c0 4.500-3 9-13 17Z" fill="currentColor"/><path d="M6 14h6l2-4 3.500 8 2-4H26" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Sanadi</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#agent">How it works</a>
+    <a href="#specialists">Specialists</a>
+    <a href="#people">Who it’s for</a>
+    <a href="https://github.com/KhadejaAhmedKZ/shifa">GitHub</a>
+  </nav>
+  <a class="btn small" href="https://sanadi-ai-three.vercel.app">Open Sanadi</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="copy">
+      <h1><span class="line"><span>Nine specialists.</span></span> <span class="line"><span>One caring heart.</span></span></h1>
+      <p class="lead"><b lang="ar" dir="rtl">سندي</b> means “my support”. An AI agent for older adults and the people who care for them. It asks before it acts.</p>
+      <div class="actions">
+        <a class="btn" href="https://sanadi-ai-three.vercel.app">Open Sanadi</a>
+        <a class="btn ghost" href="#specialists">Meet the specialists</a>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Scroll to fly in</p>
+  </section>
+
+  <section class="agent" id="agent">
+    <div class="stage">
+      <div class="copy steps" id="steps">
+        <article class="step on">
+          <h2>A chatbot answers. An agent looks into it.</h2>
+          <p>Picture Sara, recovering from knee surgery. She types one message:</p>
+          <blockquote>My knee hurts more, and I keep missing my evening pills.</blockquote>
+        </article>
+        <article class="step">
+          <h2>Safety listens first.</h2>
+          <p>Every message is checked for signs of an emergency. If there are any, Sanadi says to call 998 and alerts her carers in the app.</p>
+        </article>
+        <article class="step">
+          <h2>Then the right specialists step in.</h2>
+          <p>Medicines checks her doses. Symptoms looks at her pain. Recovery reviews her exercises. You can watch each step happen.</p>
+        </article>
+        <article class="step">
+          <h2>Nothing happens until she says yes.</h2>
+          <p>Sanadi prepares a next step. Sara reads it, changes it or turns it down.</p>
+          <div class="approve" id="approve">
+            <p><strong>Prepared for you</strong><br>Book a knee follow-up and share a short summary with Dr. Layla?</p>
+            <div><button class="btn small" id="yes" type="button">Yes, go ahead</button><button class="btn small ghost" id="no" type="button">Not now</button></div>
+            <p class="result" id="result" role="status">Try it. This is only an example.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="specialists">
+    <div class="stage">
+      <div class="team-head"><h2>Meet the specialists</h2></div>
+      <div class="copy card" id="card" aria-live="polite">
+        <h3 id="s-name">Safety</h3>
+        <p class="job" id="s-job">Always reads first</p>
+        <p id="s-text">Checks every message for danger signs before anyone else answers.</p>
+        <p class="ask" id="s-ask">“I have pain in my chest.”</p>
+      </div>
+      <div class="picker" id="picker" role="group" aria-label="Choose a specialist"></div>
+    </div>
+  </section>
+
+  <section class="proof" id="proof">
+    <div class="copy">
+      <h2>Asked. Tested. Awarded.</h2>
+      <p class="lead">We asked people about the idea, then graded the agent’s answers.</p>
+      <dl>
+        <div><dt>rated Sanadi 4 or 5 out of 5 for usefulness, in a survey with 167 responses</dt><dd>80%</dd></div>
+        <div><dt>agent test questions passed, from emergencies to everyday worries</dt><dd>41<small>/41</small></dd></div>
+        <div><dt>health topics written from sources such as NHS and WHO</dt><dd>62</dd></div>
+      </dl>
+      <p class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="#ffb877"/><path d="m8.500 14-1.500 8 5-3 5 3-1.500-8" fill="#e0894a"/></svg>Bronze award, AiMed AI Builders Summit 2026</p>
+      <p class="fine">Anonymous online survey of volunteers, so not a representative sample. Agent test run 12 December 2026. These are software tests, not a clinical review. <a href="https://github.com/KhadejaAhmedKZ/shifa/blob/main/docs/HACKATHON.md">See what was tested</a></p>
+    </div>
+  </section>
+
+  <section class="people" id="people">
+    <div class="people-head">
+      <h2>For the people who look after each other.</h2>
+      <p class="lead">One place, three views. Everyone sees only what they should.</p>
+    </div>
+    <figure><img src="img/corniche.webp" width="1600" height="895" alt="An older woman smiling as she walks by the sea in Abu Dhabi" loading="lazy"></figure>
+    <div class="roles">
+      <article><h3>Sara, at home</h3><p>A 30-second camera check-in, medicines, guided exercises, and answers in plain words with the source shown.</p></article>
+      <article><h3>Omar, her son</h3><p>Sees what Sara chooses to share, and hears quickly when something looks wrong.</p></article>
+      <article><h3>Dr. Layla, her doctor</h3><p>Gets a short summary that Sara has read and approved before the visit.</p></article>
+    </div>
+    <p class="fine">Sara, Omar and Dr. Layla are demo accounts with made-up records. Pick one on the sign-in page and look around.</p>
+  </section>
+
+  <section class="final" id="final">
+    <div class="copy">
+      <h2>Come and say hello.</h2>
+      <p class="lead">No sign-up needed. Choose a demo account and ask Sanadi anything.</p>
+      <div class="actions">
+        <a class="btn" href="https://sanadi-ai-three.vercel.app">Open Sanadi</a>
+        <a class="btn ghost" href="https://github.com/KhadejaAhmedKZ/shifa">View the code</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="foot-about"><p>Healthy ageing, together.</p><p>Made by Khadeja Alkhazraji in Abu Dhabi, for the HealthX Hackathon.</p></div>
+    <nav aria-label="Explore"><h3>Explore</h3><a href="#agent">How it works</a><a href="#specialists">Specialists</a><a href="#proof">Results</a><a href="#people">Who it’s for</a></nav>
+    <nav aria-label="Project"><h3>Project</h3><a href="https://sanadi-ai-three.vercel.app">Open Sanadi</a><a href="https://github.com/KhadejaAhmedKZ/shifa">App code</a><a href="https://github.com/KhadejaAhmedKZ/shifa/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/KhadejaAhmedKZ/sanadi-launch">This page’s code</a></nav>
+    <div class="foot-note"><h3>Good to know</h3><p>Sanadi is a prototype with made-up patient records. It is not a medical device and does not replace a doctor. In an emergency in the UAE, call 998.</p></div>
+  </div>
+  <div class="word" aria-hidden="true"><span>Sanadi</span><span lang="ar" dir="rtl">سندي</span></div>
+</footer>
+<noscript><style>.step{opacity:1!important;position:static!important;visibility:visible!important}</style></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

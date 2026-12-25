@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
-import { SPECIALISTS, buildSpecialist, face, heartShape } from "./specialists.js";
+import { SPECIALISTS, buildSpecialist, face, heartShape } from "./specialists.js?v=4";
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -356,9 +356,11 @@ function start3d() {
     sparkles.scale.setScalar(lerp(lerp(1, wide ? 1 : 0.68, near1 ? 1 : 0), wide ? 0.6 : 0.68, U.uStar.value));
     sparkles.rotation.y = seg === 0 && !calm ? Math.sin(T * 0.4) * 0.22 * (1 - m) : 0;
 
-    const zoom = fly * (wide ? 7 : 5.4) - 1.4 * (1 - smooth(intro / 1.8));
-    camera.position.set(look.x * 0.35 + world.position.x * fly * 0.55, look.y * 0.22 + world.position.y * fly * 0.5, 13 - zoom);
-    camera.rotation.z = fly * 0.12;
+    // travelling between specialists: pull back, swing across, then zoom in on the next one
+    const visiting = calm ? 0 : 1 - clamp(Math.abs(st - 1) * 2), way = s.idx - Math.floor(s.idx), travel = Math.sin(way * Math.PI) * visiting;
+    const zoom = visiting * (wide ? 0.9 : 0.5) - travel * (wide ? 3.2 : 2.4) + fly * (wide ? 7 : 5.4) - 1.4 * (1 - smooth(intro / 1.8));
+    camera.position.set(look.x * 0.35 + world.position.x * fly * 0.55 + Math.sin(way * Math.PI * 2) * visiting * (wide ? 0.7 : 0.35), look.y * 0.22 + world.position.y * fly * 0.5, 13 - zoom);
+    camera.rotation.z = fly * 0.12 + Math.sin(way * Math.PI * 2) * visiting * 0.05;
     renderer.render(scene, camera);
     if (seen === 0) document.body.classList.add("ready");
     // On slower computers, draw fewer pixels so the motion stays smooth.
